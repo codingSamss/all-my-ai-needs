@@ -1,15 +1,6 @@
 {
-  "exclude_cwd_keywords": [
-    "index-pipeline",
-    "search-service",
-    "indexpipeline",
-    "searchservice"
-  ],
+  "exclude_cwd_keywords": [],
   "exclude_path_keywords": [
-    "index-pipeline",
-    "search-service",
-    "indexpipeline",
-    "searchservice",
     "/subagents/"
   ],
   "skip_subagents": true,

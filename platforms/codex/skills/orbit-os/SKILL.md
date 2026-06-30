@@ -8,7 +8,7 @@ OrbitOS 共享配置，供 orbit-* 系列 skill 自动引用；也可在知识�
 
 # Vault 结构
 
-库路径: `"$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"`
+库路径: 由环境变量 `$OBSIDIAN_VAULT_ROOT` 指定（本地配置注入；典型形如 `$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/<你的 Vault 名>`）
 
 | 目录 | 用途 |
 |------|------|
