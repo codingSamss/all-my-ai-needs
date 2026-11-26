@@ -5,7 +5,7 @@ description: Safely operate the installed Mole CLI (`mo`) on macOS using machine
 
 # Mole Mac Cleanup
 
-Use the official `tw93/Mole/skills/mole/SKILL.md` and its `references/macos.md` at the release pinned in repo-only `runtime.yaml` as the command-semantics baseline. This skill covers macOS; do not reuse flags or JSON fields from the Windows edition. The audited release is 1.71.0, but an installed binary may be older: check `mo --version` and `mo <command> --help` before using a new command or flag. A skill update does not upgrade Mole.
+Use the official `tw93/Mole/skills/mole/SKILL.md` and its `references/macos.md` at the release pinned in repo-only `runtime.yaml` as the command-semantics baseline. This skill covers macOS; do not reuse flags or JSON fields from the Windows edition. The audited release is 1.74.0. Check `mo --version` and `mo <command> --help` before using a new command or flag. A skill update does not upgrade Mole.
 
 ## Safety Contract
 
@@ -16,6 +16,7 @@ Use the official `tw93/Mole/skills/mole/SKILL.md` and its `references/macos.md` 
 5. Preserve Mole's safety layer. Follow the whitelist procedure below for protected paths; never replace Mole with raw `rm`, hand-written recursive deletion, or broad globs. Do not retry a skipped or protected removal by changing tools.
 6. Never run `sudo`, supply an administrator password, or create an elevated session. Hand steps needing new administrator authorization to the user's terminal. Closing applications, removing login items or dotfiles, pruning Docker/OrbStack, and deleting virtualenvs or project artifacts require separate confirmation of that exact scope.
 7. Bound long scans and watches. Send progress updates, stop low-value scans that remain silent, and never leave `mo status --watch` running in the background.
+8. Use Mole output and the relevant audit records as evidence. Keep personal directory inspection within the requested scope. Report directories, categories, and sizes by default. Name a specific path when it matters to the user’s cleanup decision or file-history question.
 
 ## Establish the Runtime
 
@@ -54,6 +55,8 @@ In 1.62.0+, `mo uninstall --dry-run <app>` ends successfully after the plan. Old
 
 ## Machine-Readable Evidence
 
+When permissions or a sandbox block a preview file or required audit record, identify the failed step and mark the preview or verification incomplete. If `top_processes` is unavailable in status JSON, report that per-process usage is unknown.
+
 ### Disk analysis
 
 `mo analyze --json` returns `scan_status`, `path`, `overview`, `total_size`, optional `total_files` / `large_files[]`, and `entries[]`. Entries include `scan_status`, `name`, `path`, `size`, `is_dir`, and optional `insight`, `cleanable`, and `last_access`. Sizes are bytes. Preserve `complete`, `partial`, and `unavailable`: a partial size is a lower bound, an unavailable size is unknown rather than zero, and a field absent from an older binary must not be inferred. Keep `--json` before the path because flag parsing stops at the first positional argument. Scope expensive scans when possible, for example:
@@ -64,6 +67,8 @@ mo analyze --json "$HOME/Library"
 
 Map `cleanable: true` caches and leftovers of removed apps to `clean`, project artifacts to `purge`, and installed apps to `uninstall`. Report documents, media, virtual machines, and backups as user data; their size alone does not make them cleanup candidates. Treat reclaimable-space estimates as estimates, especially with APFS shared blocks, sparse files, or hardlinks.
 
+Directory totals can overlap with the sizes of their descendants. Estimate reclaimable space from the matching cleanup preview total.
+
 ### Cleanup candidates
 
 `mo clean --dry-run` prints a summary and writes the candidate paths to:
@@ -72,7 +77,7 @@ Map `cleanable: true` caches and leftovers of removed apps to `clean`, project a
 ~/.config/mole/clean-list.txt
 ```
 
-Read that file to review the paths this dry-run found. It is a preview snapshot, not an executable deletion plan: a later `mo clean` rescans and revalidates current candidates, so the two target sets can differ. Never promise the user that the real run will remove exactly this list. `purge --dry-run` and `installer --dry-run` report their candidates in the terminal and do not write this list.
+Read that file to review the paths this dry-run found. In 1.74.0+, report categories the preview skipped because Xcode or Simulator was running. It is a preview snapshot, not an executable deletion plan: a later `mo clean` rescans and revalidates current candidates, so the two target sets can differ. Never promise the user that the real run will remove exactly this list. `purge --dry-run` and `installer --dry-run` report their candidates in the terminal and do not write this list.
 
 ### Cleanup history
 
@@ -80,7 +85,7 @@ Read that file to review the paths this dry-run found. It is a preview snapshot,
 
 In Mole 1.59.0+, each session includes an opaque `run_id` and an `attribution`: `run` identifies one run, `command` groups older command-based records, and `ambiguous` means older markers cannot distinguish interrupted or overlapping runs. Do not assign ambiguous counts to one run. An empty `run_id` means no identity was logged; an empty `ended_at` means no end marker was recorded, not confirmed completion. Each deletion records `timestamp`, `mode`, `status`, `size_kb`, and `path`; control bytes in paths appear as `\n`, `\r`, `\t`, or `\xHH`.
 
-For a missing-file investigation, match the exact path, deleted ancestor directories, and records beneath the directory being investigated; use path-component boundaries rather than a raw text prefix. A removal may be logged at either directory or file level. `status: ok` is a completed removal and `dry-run` is a preview. Read the deletion log named in `logs` when the returned history does not cover the requested date. No match means no matching record was found, not proof that Mole did not touch the file.
+For a missing-file investigation, match the exact path, deleted ancestor directories, and records beneath the directory being investigated; use path-component boundaries rather than a raw text prefix. A removal may be logged at either directory or file level. `status: ok` is a completed removal and `dry-run` is a preview. Read the deletion log named in `logs` when the returned history does not cover the requested date. Report the outcome as unknown when the available records contain no match.
 
 ### Installed apps
 
@@ -96,7 +101,7 @@ Use `mo status --json` for a single CPU, memory, disk, and network snapshot. `mo
 
 ## Command Notes
 
-- `mo clean` permanently removes caches and also sweeps evidence-backed leftovers from already-uninstalled apps. It does not uninstall an installed app. It normally empties `~/.Trash` unless that row is protected by the clean whitelist. Mention the Trash scope in every clean preview. Mole 1.71.0 preserves Puppeteer-managed browsers and Buzz models.
+- `mo clean` permanently removes caches and also sweeps evidence-backed leftovers from already-uninstalled apps. It does not uninstall an installed app. It normally empties `~/.Trash` unless that row is protected by the clean whitelist. Mention the Trash scope in every clean preview. Mole 1.71.0+ preserves Puppeteer-managed browsers and Buzz models. In 1.72.0+, `mo clean` also preserves Claude Code transcripts, file history, and prompt history. In 1.74.0+, it skips online-only items in scanned Documents and CloudStorage paths as well as online-only Next.js caches.
 - In 1.71.0, `mo uninstall` keeps personal data such as Buzz models by default and moves the app plus selected leftovers to Trash. Review the `Personal data kept` list before proposing any data removal. `--with-data` preselects eligible personal data while holding back protected browser profiles, shared app-group containers, game libraries, and UTM and VirtualBuddy virtual machines. Let the user choose in their terminal. macOS-protected containers are skipped. Without Full Disk Access, treat unmeasured container sizes as unknown. Older versions differ, so rely on their help and preview. Offer `--permanent` only when the user explicitly asks to bypass Trash.
 - `mo clean --external <path>` cleans `.DS_Store`, AppleDouble `._*`, and `.TemporaryItems` from a mounted external volume, not its Trash. Resolve and show the exact mounted path, preview with `--dry-run`, then obtain confirmation.
 - In current upstream Mole, `mo purge` targets both local build output (`target/`, `build/`, `dist/`, `.next/`) and dependency directories that require a network to restore (`node_modules/`, `Pods/`, `venv/`, `vendor/`). A purge is therefore not always recoverable offline: classify the dry-run candidates by recovery type and show that distinction before requesting confirmation. Add `--include-empty` to surface zero-size candidates. A non-interactive real run requires an explicit `--yes`; dry-run does not. Use `--yes` only after the user has authorized removal in the current turn. Artifacts with authored content stay protected, and an inconclusive content probe keeps the candidate and reports an incomplete run. `mo purge --paths` opens an interactive editor for the scan directories; it is a human surface, so report that the user has to edit it themselves instead of entering it.
@@ -113,11 +118,13 @@ After an explicit protection request, an existing readable file may be updated b
 
 ## Upgrade Mole
 
-If Homebrew manages Mole, check that `brew info mole --json=v2` offers the reviewed release. Keep the previous keg available for rollback:
+If Homebrew manages Mole, check the release and package scope before upgrading:
 
 ```bash
 HOMEBREW_NO_INSTALL_CLEANUP=1 brew upgrade mole
 ```
+
+Confirm `brew info mole --json=v2` points to the reviewed release. Use `brew upgrade --dry-run --formula mole` to check the package scope. If Homebrew plans an unrelated reinstall, check `brew install --dry-run --formula mole`. When that plan lists only the Mole upgrade, use `brew install --formula mole` with the same cleanup setting. Retain the previous keg for rollback.
 
 Otherwise, upstream provides `mo update`. `mo update --nightly` installs unreleased `main`; never run it unless the user explicitly requests nightly. After any upgrade, verify the installed version and run a non-destructive smoke test:
 
@@ -132,7 +139,9 @@ If a bounded full-disk preview times out, retain its log and report the unvisite
 
 ## Report and Verify
 
-Before cleanup, report the command, potential bytes/items, largest categories, exact risky paths, protected/running-app skips, and the proposed real command. After an approved cleanup:
+Before cleanup, report the command, potential bytes/items, largest categories, relevant risky paths, protected/running-app skips, and the proposed real command. Rank candidates by how easily they regenerate and how much cleanup the user needs. Label any inference about what owns a path or how expensive it is to rebuild.
+
+After an approved cleanup:
 
 1. Compare free space before and after.
 2. Read `mo history --json --limit 1`.

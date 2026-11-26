@@ -5,8 +5,8 @@ platform: claude
 origin:
   repo: https://github.com/tw93/Mole
   path: skills/mole
-  ref: 49a861b85d1bc19fa96e4dc4a8e8a7b43000193f
-  version: V1.71.0
+  ref: 5ac537f14cc0249ff598e903ae353b952fd375f9
+  version: V1.74.0
   license: GPL-3.0-or-later
   local_adaptations:
     - 保留 mole-mac-cleanup 名称与更宽的用户触发描述，正文以 upstream agent skill 的命令语义与 machine-readable surfaces 为基线。
@@ -29,6 +29,8 @@ origin:
       purge 全量授权及近期活动保护、异常保护配置停止、uninstall dry-run 版本差异与部分扫描语义；保留本地二次确认边界。
     - 2026-11-12 核对 V1.71.0：macOS 参考仍标注 1.70.0，以正式发布说明、源码和对应测试复核。
       正文补齐 purge 的在用目录与 Swift 依赖保护、空扫描根配置的回退，及卸载的模型、虚拟机和容器保护。
+    - 2026-11-25 跟进 V1.74.0 的官方 skill 和 macOS 参考，回流个人文件最小读取、权限受限时的预览判断与容量汇总口径。
+      补记 V1.71.0 使用中构建目录保护、V1.72.0 Claude Code 历史保护及 V1.74.0 云端占位文件和预览跳过提示。
 
 sync_paths:
   - SKILL.md
