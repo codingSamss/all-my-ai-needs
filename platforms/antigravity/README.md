@@ -13,7 +13,7 @@
 
 ## Skill 同步分层
 
-`platforms/antigravity/skills.meta.yaml` 为每个 skill 标注 `scope` 与能力域 `profile`。由于本地采用平铺目录（`~/.gemini/config/skills/`），本平台仅收录高频、不可被内置能力替代的 15 个精选技能，避免低频技能触发词干扰。
+`platforms/antigravity/skills.meta.yaml` 为每个 skill 标注 `scope` 与能力域 `profile`。由于本地采用平铺目录（`~/.gemini/config/skills/`），本平台仅收录高频、不可被内置能力替代的 14 个精选技能，避免低频技能触发词干扰。
 
 - scope / profile 定义、跨平台成员清单与 agent 同步剧本见根目录 [PROFILES.md](../../PROFILES.md)
 - 改动 skill（新增 / 删除 / 重命名）后，先更新 `skills.meta.yaml`，再由 agent 核对 manifest 与目录一致
@@ -29,7 +29,6 @@
 | `git-ops` | 按 Sam 习惯安全执行 Git 分支、提交、合并、推送与对比 | 依赖 `git` 与 `rg` |
 | `handoff` | 为下一位 agent、新线程或跨机器任务生成临时/持久交接文档 | 纯指令型 skill；临时落点兼容 Unix/Windows；长期接力写入 Obsidian `07_交接台` |
 | `ian-xiaohei-illustrations` | 为中文内容生成小黑 2.0 实物场景正文图与长卷故事图 | 直接出图调用 Antigravity 内置 `image-generator` 子代理 |
-| `mole-mac-cleanup` | 基于 Mole 官方 agent skill 检查状态、分析磁盘、审计历史并预览清理与应用瘦身 | 1.71.0 基线，旧版按 help 降级；保留个人数据与白名单默认项；卸载/瘦身实跑交用户终端 |
 | `mono-color` | 从主题、句子、物件或参考照片生成单色/受控双色的编辑印刷图，覆盖海报、zine、社媒封面与包装 | 直接出图调用 Antigravity 内置 `image-generator` 子代理；`SKILL.md` 与 6 个 catalog 保持上游原字节哈希 |
 | `official-article-ingest` | 官方文章收录到 Obsidian，区分原文 1:1 与英文中文对照 1:1，并保持源站排版美感 | 依赖目标 Vault、源站页面与本地媒体校验 |
 | `online-doc-html` | Markdown 导出为适合在线文档粘贴的 HTML | 依赖 `pandoc` / `rsvg-convert` |

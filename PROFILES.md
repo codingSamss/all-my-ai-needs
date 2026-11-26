@@ -23,19 +23,18 @@ manual-only  仓库留存，默认不下发，只能由 agent 按名点取。
 
 ## profile：按项目类型成组拉取
 
-仅 `project` 档的 skill 携带 profile，可多值。当前 5 个：
+仅 `project` 档的 skill 携带 profile，可多值。当前共有 4 个 profile。
 
 ```text
 obsidian-kb       Obsidian 知识库写作与收录
 frontend-design   前端设计、动效与出图
 api-testing       API 设计与单接口测试用例维护
 social-reading    社交平台采集与收藏整理
-macos-local       macOS 本地维护
 ```
 
 ## 成员清单
 
-派生自 `skills.meta.yaml`，改动以 manifest 为准。`core` / `manual-only` 是 scope，其余 5 行是 profile。
+派生自 `skills.meta.yaml`，改动以 manifest 为准。`core` / `manual-only` 是 scope，其余 4 行是 profile。
 
 | 分类 | 类型 | Antigravity 成员 | Codex 成员 | Claude 成员 |
 | --- | --- | --- | --- | --- |
@@ -44,10 +43,9 @@ macos-local       macOS 本地维护
 | `frontend-design` | profile | fireworks-tech-graph · ian-xiaohei-illustrations · mono-color | fireworks-tech-graph · gsap · ian-xiaohei-illustrations · mono-color | fireworks-tech-graph · gsap · ian-xiaohei-illustrations · mono-color |
 | `api-testing` | profile | — | apifox-cli · apifox-test-case | apifox-cli · apifox-test-case |
 | `social-reading` | profile | bilibili · bird-bookmark-folders · bird-twitter · xiaohongshu | bilibili · bird-bookmark-folders · bird-twitter · linuxdo · reddit · xiaohongshu | bilibili · bird-bookmark-folders · bird-twitter · linuxdo · reddit · xiaohongshu |
-| `macos-local` | profile | mole-mac-cleanup | mole-mac-cleanup | mole-mac-cleanup |
 | `manual-only` | scope·点名 | — | aihot | aihot |
 
-平台差异是预期的：`cc-codex-review`、`skill-creator` 仅 Claude；Antigravity 采用本地平铺目录，仅收录 15 个高频不可替代的精选成员。
+`cc-codex-review`、`skill-creator` 仅由 Claude 收录。Antigravity 采用本地平铺目录，收录 14 个高频不可替代的精选成员。
 
 ## Agent 同步剧本
 

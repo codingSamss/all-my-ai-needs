@@ -1,4 +1,0 @@
-interface:
-  display_name: "Mole Mac Cleanup"
-  short_description: "Safely inspect and maintain macOS with Mole"
-  default_prompt: "Use $mole-mac-cleanup to inspect this Mac with Mole's machine-readable and dry-run surfaces, summarize risks, and ask before destructive actions."

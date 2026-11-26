@@ -26,7 +26,6 @@ profiles:
   frontend-design: "前端设计、动效与出图"
   api-testing: "API 设计与单接口测试用例维护"
   social-reading: "社交平台采集与收藏整理"
-  macos-local: "macOS 本地维护"
 
 skills:
   aihot: { scope: manual-only }
@@ -41,7 +40,6 @@ skills:
   handoff: { scope: core }
   ian-xiaohei-illustrations: { scope: project, profiles: [frontend-design] }
   linuxdo: { scope: project, profiles: [social-reading] }
-  mole-mac-cleanup: { scope: project, profiles: [macos-local] }
   mono-color: { scope: project, profiles: [frontend-design] }
   official-article-ingest: { scope: project, profiles: [obsidian-kb] }
   online-doc-html: { scope: project, profiles: [obsidian-kb] }
