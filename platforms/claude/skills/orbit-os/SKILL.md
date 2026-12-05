@@ -75,12 +75,12 @@ iCloud Drive/AgentArtifacts/
 
 任务目录规则:
 
-- `task_id` 使用 `<YYYY-MM-DD>-<english-slug>`，例如 `2026-06-29-openmontage-douyin-tutorial`
+- `task_id` 使用 `<YYYY-MM-DD>-<english-slug>`，例如 `2026-06-01-api-gateway-refactor`
 - 每个正式任务必须有父目录: `07_交接台/<lifecycle>/<category>/<task_id>/`
 - 分类固定为 `project`、`research`、`knowledge`、`ops`、`media`
 - `00_Task.md` 是当前真相，记录目标、状态、下一步、owner machine、最新 handoff 和外部资产根
 - `01_Assets.md` 只记录 `AgentArtifacts/<lifecycle>/<category>/<task_id>/` 下的大文件索引，不内嵌大文件
-- 单次交接文件命名为 `<YYYY-MM-DD-HHMM>__<topic-slug>.md`（`topic-slug` 为本次交接重点的英文短 slug），例如 `2026-06-29-1451__douyin-tutorial-research.md`；机器与 agent 写进 frontmatter 的 `machine` / `agent`，不放进文件名
+- 单次交接文件命名为 `<YYYY-MM-DD-HHMM>__<topic-slug>.md`（`topic-slug` 为本次交接重点的英文短 slug），例如 `2026-06-01-1450__gateway-routing-audit.md`；机器与 agent 写进 frontmatter 的 `machine` / `agent`，不放进文件名
 - handoff 文件按 append-only 处理；要更新当前状态时改 `00_Task.md`，不要回写旧 handoff
 - 生命周期为 `01_Inbox -> 02_Active -> 03_Blocked -> 04_Archive/YYYY-MM`
 - 外部写入 `07_交接台` 内 `.md` 后必须执行 `touch "<file>"`
@@ -226,7 +226,7 @@ iCloud Drive/AgentArtifacts/
 
 写日记（`01_日记/YYYY-MM/YYYY-MM-DD.md`）时，`## 日志` 部分应自动从 GitHub 拉取当天跨仓库的 commit 记录。
 
-- GitHub 用户名: `codingSamss`
+- GitHub 用户名: `${GITHUB_USERNAME:-codingSamss}`
 - 数据源: `gh api` Events API + Commits API
 - 不加 `author` 参数，避免邮箱不匹配
 

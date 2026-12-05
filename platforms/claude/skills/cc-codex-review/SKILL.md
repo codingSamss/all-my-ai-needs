@@ -90,6 +90,6 @@ codex 把会话存在 `~/.codex/sessions/`(按日期分目录,文件名形如 `r
 - 当前目录不是 git 仓库时(比如在 Obsidian Vault 里跑),`codex exec` 会报"不在受信任目录"拒绝执行,需加 `--skip-git-repo-check`:`codex exec -s read-only --skip-git-repo-check resume --last "PROMPT"`(sandbox 仍受 `-s` 约束,不受影响)。
 - 中断或拒绝 codex 调用后,先查进程 + `~/.codex/sessions/` 再续,别盲目重提交(会起重复会话烧算力)。Bash 超时杀掉 `codex exec` 就是杀掉整个任务(未落盘产物即丢),但会话已存盘——用启动头部打印的 session id `resume` 续跑;预计超 10 分钟的任务走「长批次委托」节的 nohup 监工模式(后台 Bash 也有 10 分钟硬顶,单靠后台跑不解决)。
 - 单轮可能跑较久(`gpt-5.5` + `xhigh`),`codex exec` 每轮是独立进程、跑完即退,不怕长连接断;这正是用 CLI 而非 MCP 的原因。
-- 推理档一律用默认 `xhigh`,**不要**用 `-c model_reasoning_effort` 降档(Sam 明确要求:质量优先,不在乎 codex 用量;曾为提速降到 low 被当场纠正)。长任务的时长问题用 `nohup` 脱离进程 + 监工循环自动 resume 解决,不是靠降档。
+- 推理档一律用默认 `xhigh`,**不要**用 `-c model_reasoning_effort` 降档(质量优先，不通过降低推理档位换取速度)。长任务的时长问题用 `nohup` 脱离进程 + 监工循环自动 resume 解决,不是靠降档。
 - 长上下文(1M)下,会话状态我直接在工作上下文里持有,无需文件持久化。
 - 行为偏好背景见记忆 `cross-discuss-codex-uncertainty`。

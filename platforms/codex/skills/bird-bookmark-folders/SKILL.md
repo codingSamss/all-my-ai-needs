@@ -27,7 +27,7 @@ Bird CLI 没有收藏夹管理命令（只有 `bookmarks --folder-id` 读取）�
    security add-generic-password -U -a "$USER" -s bird-x-ct0 -w
    ```
    填充方式推荐用 `bird-x-cookies-to-keychain`（在持有完全磁盘访问权限的终端里跑一次，自动从 Chrome 提取并写入，过期时重跑刷新）；手动填则从 Chrome DevTools 取值：F12 -> Application -> Cookies -> `https://x.com`。回退到 Chrome cookie 库那条路需要当前进程持有完全磁盘访问权限，而 Claude Code 每次升级换目录都会让该授权失效，不要依赖
-2. 凭据失效（401）时，在 Claude 桌面 app 的终端面板里运行 `bird-x-cookies-to-keychain` 刷新即可，无需用户介入：该面板继承桌面 app 本体的完全磁盘访问权限，而 Bash 工具所属的 claude-code helper 没有。
+2. 凭据失效（401）时，提示用户在已授予完全磁盘访问权限的本地终端手动运行 `bird-x-cookies-to-keychain` 刷新登录钥匙串；Agent 不自动切换终端入口代为执行。
 3. 已安装 `bird-twitter` skill —— 本脚本复用它的 cookie 提取与 bearer token 常量；新机器上先跑它的 `scripts/install_local.zsh`
 4. 网络走本地代理：`HTTP_PROXY=http://127.0.0.1:7897`、`HTTPS_PROXY=http://127.0.0.1:7897`
 

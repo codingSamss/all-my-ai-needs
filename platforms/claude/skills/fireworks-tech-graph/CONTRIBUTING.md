@@ -34,5 +34,5 @@ motion approvals. Run real Chromium regression when a change affects motion:
 FIREWORKS_RUN_RENDER_REGRESSION=1 python3 -m unittest discover -s tests -p test_motion.py -v
 ```
 
-Security reports follow [SECURITY.md](SECURITY.md). Do not put credentials or
+Report security issues privately via upstream repository security advisories. Do not put credentials or
 unredacted customer diagrams into public issues.

@@ -12,6 +12,7 @@ origin:
   license: "not-declared"
   local_adaptations:
     - 移除 upstream frontmatter 的 metadata.requires / cliHelp；运行依赖与验证规则改由 repo-only runtime.yaml 承载。
+    - 移除对本仓库未收录的 apifox-test-scenario / apifox-test-automation / apifox-cli-checkup 子技能相对路径引用，统一改为 CLI --help 指引。
 
 dependencies:
   commands:

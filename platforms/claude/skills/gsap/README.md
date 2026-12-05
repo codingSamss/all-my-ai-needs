@@ -152,7 +152,7 @@ gsap-skills/
 
 ## GitHub Copilot
 
-Copilot doesn’t load Cursor/Claude skill files. To get GSAP guidance in a repo, copy or adapt the [`.github/copilot-instructions.md`](.github/copilot-instructions.md) (and optional [`.github/instructions/`](.github/instructions/) path-specific files) into that repo. See [GitHub Copilot customization](https://docs.github.com/en/copilot/concepts/response-customization).
+Copilot doesn’t load Cursor/Claude skill files. To get GSAP guidance in a repo, copy or adapt the [`.github/copilot-instructions.md`](https://github.com/greensock/gsap-skills/blob/main/.github/copilot-instructions.md) (and optional [`.github/instructions/`](https://github.com/greensock/gsap-skills/tree/main/.github/instructions) path-specific files) into that repo. See [GitHub Copilot customization](https://docs.github.com/en/copilot/concepts/response-customization).
 
 ## Risk level
 

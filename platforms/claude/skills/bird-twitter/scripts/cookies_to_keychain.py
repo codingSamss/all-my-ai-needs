@@ -29,19 +29,26 @@ def keychain_set(service, user, value):
     argv 的暴露窗口是这次调用的毫秒级存活期。作为补偿：不用 check=True、失败时
     也不回显 security 的输出，避免异常信息把完整命令连带凭据带进终端日志。
     """
-    proc = subprocess.run(
-        ["security", "add-generic-password", "-U", "-a", user, "-s", service, "-w", value],
-        capture_output=True, text=True, timeout=30,
-    )
+    try:
+        proc = subprocess.run(
+            ["security", "add-generic-password", "-U", "-a", user, "-s", service, "-w", value],
+            capture_output=True, text=True, timeout=30,
+        )
+    except subprocess.TimeoutExpired:
+        # 显式捕获超时并退出，避免默认异常消息把含凭据的 argv 打进 traceback
+        sys.exit(f"写入钥匙串条目 {service} 超时")
     if proc.returncode != 0:
         sys.exit(f"写入钥匙串条目 {service} 失败（security 退出码 {proc.returncode}）")
 
     # 写后读回校验。截断这类损坏在写入侧不报错，只会在很久以后表现为认证失败，
     # 所以在这里就把它变成明确错误。
-    back = subprocess.run(
-        ["security", "find-generic-password", "-a", user, "-s", service, "-w"],
-        capture_output=True, text=True, timeout=10,
-    ).stdout.strip()
+    try:
+        back = subprocess.run(
+            ["security", "find-generic-password", "-a", user, "-s", service, "-w"],
+            capture_output=True, text=True, timeout=10,
+        ).stdout.strip()
+    except subprocess.TimeoutExpired:
+        sys.exit(f"读回校验钥匙串条目 {service} 超时")
     if back != value:
         sys.exit(
             f"钥匙串条目 {service} 写入后校验失败："

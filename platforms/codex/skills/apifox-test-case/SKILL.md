@@ -5,7 +5,7 @@ description: Apifox 接口测试用例：test-case 与 test-data 的查询、创
 
 # 接口测试用例
 
-> 前置条件：先阅读 `../apifox-cli/SKILL.md`。若旧总入口与本 skill 的领域规则冲突，以当前 CLI help 和本 skill 为准。涉及接口定义时按当前 CLI help 使用 endpoint、schema、folder 等命令；涉及多步骤流程时读取 `../apifox-test-scenario/SKILL.md`。
+> 前置条件：先阅读 `../apifox-cli/SKILL.md`。若旧总入口与本 skill 的领域规则冲突，以当前 CLI help 和本 skill 为准。涉及接口定义时按当前 CLI help 使用 endpoint、schema、folder 等命令；涉及多步骤流程时按当前 CLI help 查询 `apifox test-scenario --help`。
 
 具体命令参数以当前 CLI help 为准。创建和更新接口测试用例时重点处理 categoryId 展示风险、test-case 与 test-scenario 边界、requestBody/processor/assertion/extractor 结构和运行验证边界。Agent 写入前必须用 `cli-schema validate` 校验 payload，写入后用 `get` 回读确认保存结构。
 
@@ -20,10 +20,10 @@ description: Apifox 接口测试用例：test-case 与 test-data 的查询、创
 
 ## 不应使用
 
-- 多接口流程编排或测试场景建模：转 `apifox-test-scenario`。
-- 只运行已有场景、套件或 CI 命令：转 `apifox-test-automation`。
+- 多接口流程编排或测试场景建模：按当前 CLI help 使用 `apifox test-scenario` 子命令。
+- 只运行已有场景、套件或 CI 命令：按当前 CLI help 使用 `apifox run` 子命令。
 - 只改接口定义、请求参数或响应模型：按当前 CLI help 使用 endpoint/schema 等 API 设计命令。
-- 只查看测试报告：按当前 CLI help 使用 `test-report`；执行和报告边界参考 `apifox-test-automation`。
+- 只查看测试报告：按当前 CLI help 使用 `test-report`；执行和报告参数以 `apifox run --help` 与 `apifox test-report --help` 为准。
 
 ## 核心概念
 
@@ -39,7 +39,7 @@ description: Apifox 接口测试用例：test-case 与 test-data 的查询、创
 
 使用当前 CLI help 查询 `test-case`、`test-data` 和 `apifox run --test-case` 的参数。`test-case category` 用于获取 `categoryId`；当前 `test-case category` 不支持 `--endpoint`。按接口查看已有用例时使用 `test-case list --endpoint <endpointId>`；`apifox run --test-case` 只接收 caseId。
 
-把单接口用例导入测试场景时，不在本 skill 手写场景步骤；转 `apifox-test-scenario` 并使用：
+把单接口用例导入测试场景时，不在本 skill 手写场景步骤；使用 CLI `test-scenario` 命令导入：
 
 ```bash
 apifox test-scenario import-steps <scenarioId> --project <projectId> --source test-case --endpoint <endpointId> --ids <testCaseIds> --sync manual
@@ -55,7 +55,7 @@ apifox test-scenario import-steps <scenarioId> --project <projectId> --source te
 6. 构造完整 JSON，不要只写空壳 name/endpointId。
 7. 创建后立即 `test-case get <caseId>`，确认后端实际保存结构。
 8. 运行一次并生成本地 JSON 报告，确认 requestBody、处理器、断言和脚本在 runner 中实际生效。
-9. 如上传报告，按当前 CLI help 使用 `test-report` 检查步骤详情；若报告缺详情，参考 `apifox-test-automation` 的本地/云端报告边界。
+9. 如上传报告，按当前 CLI help 使用 `test-report` 检查步骤详情；若报告缺详情，核对 `--out-file` / `--upload-report` 等 CLI 报告参数。
 
 `categoryId` 是前端展示测试用例的关键必填字段，不是普通可选分类。无效 `categoryId` 可能导致 CLI `get/list` 能看到用例，但客户端分类列表里不可见、不可操作。创建前必须使用 `test-case category` 获取有效 ID。
 
@@ -74,7 +74,7 @@ apifox test-scenario import-steps <scenarioId> --project <projectId> --source te
 1. 创建或更新后执行 `test-case get`。
 2. 确认步骤、断言、提取变量、处理器字段被后端保存。
 3. 确认字段不是空数组、空对象或写到错误层级。
-4. 如果 CLI 返回成功但前端不展示，转 `apifox-cli-checkup`，先确认 project、branch、endpoint、categoryId 和回读结构是否一致。
+4. 如果 CLI 返回成功但前端不展示，先用 `apifox project list`、`test-case category` 与 `test-case get` 核对 project、branch、endpoint、categoryId 和回读结构是否一致。
 
 ## 内容和处理器结构
 

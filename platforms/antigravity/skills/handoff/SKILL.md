@@ -106,11 +106,11 @@ iCloud Drive/AgentArtifacts/
 ---
 type: handoff-task
 status: active
-category: media
-task_id: 2026-06-29-openmontage-douyin-tutorial
-owner_machine: home-mac
-created: 2026-06-29
-external_assets: iCloud Drive/AgentArtifacts/01_Active/media/2026-06-29-openmontage-douyin-tutorial/
+category: project
+task_id: 2026-06-01-api-gateway-refactor
+owner_machine: <machine-id>
+created: 2026-06-01
+external_assets: iCloud Drive/AgentArtifacts/01_Active/project/2026-06-01-api-gateway-refactor/
 ---
 # <任务名>
 
@@ -128,8 +128,8 @@ external_assets: iCloud Drive/AgentArtifacts/01_Active/media/2026-06-29-openmont
 ```markdown
 ---
 type: handoff-session
-task_id: 2026-06-29-openmontage-douyin-tutorial
-machine: home-mac
+task_id: 2026-06-01-api-gateway-refactor
+machine: <machine-id>
 agent: antigravity
 created: 2026-06-29 14:51
 ---

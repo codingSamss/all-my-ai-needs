@@ -47,7 +47,7 @@ Default rule: if user says only `timeline` with no qualifier, treat it as `i/tim
        security add-generic-password -U -a "$USER" -s bird-x-ct0 -w
        ```
    - `~/.local/bin/bird` 是一层 wrapper，取出凭据后经 `AUTH_TOKEN` / `CT0` 环境变量交给真二进制 `bird-bin`。用环境变量而非命令行参数有两个原因：凭据不进 argv（`ps` 默认输出看不到，但 `ps eww` 仍能读到进程环境——暴露面只是小一档，不是消失）；不受全局开关与子命令先后顺序的影响（`bird --timeout 20000 whoami` 这类写法会让基于位置的注入失效）。`bird-bookmark-folders` skill 共用同一对钥匙串条目
-   - **凭据失效（401 / `Could not authenticate you`）时的恢复**：在持有完全磁盘访问权限的终端里运行 `bird-x-cookies-to-keychain` 刷新钥匙串条目即可
+   - **凭据失效（401 / `Could not authenticate you`）时的刷新方式**：提示用户在已授予完全磁盘访问权限的本地终端手动运行 `bird-x-cookies-to-keychain` 刷新登录钥匙串；Agent 不自动切换终端入口代为执行。
    - 回退路径是让 bird 自己读浏览器 cookie 库，这需要给当前调用方 bundle 完全磁盘访问权限，应用升级换目录或重签后容易失效——不要依赖它
 3. In this environment, network access to X should go through local proxy:
    - `HTTP_PROXY=http://127.0.0.1:7897`
